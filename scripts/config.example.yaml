@@ -1,0 +1,48 @@
+# Unsloth SFT config. Copy, rename per run, and edit.
+# Defaults follow Unsloth's LoRA hyperparameter guide.
+
+run_name: qwen3-8b-task-v1
+output_dir: outputs            # adapter saved to outputs/<run_name>/adapter
+
+model:
+  name: unsloth/Qwen3-8B-unsloth-bnb-4bit   # instruct model; -bnb-4bit for QLoRA
+  max_seq_length: 2048         # cover ~99% of your examples (see prepare_dataset report)
+  load_in_4bit: true           # QLoRA. Set false (and load_in_16bit: true) for LoRA 16-bit
+  load_in_16bit: false
+  chat_template: null          # null = keep tokenizer's template; or e.g. "qwen3", "llama-3.1", "gemma-3", "chatml"
+
+lora:
+  r: 16                        # 16 or 32 for most tasks; raise if underfitting
+  lora_alpha: 16               # = r, or 2*r
+  lora_dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  use_rslora: false
+  use_gradient_checkpointing: unsloth   # ~30% less VRAM
+  random_state: 3407
+
+data:
+  train_file: data/train.jsonl # {"messages": [...]} per line (output of prepare_dataset.py)
+  eval_file: data/eval.jsonl   # optional; enables eval loss + early stopping
+  train_on_responses_only: true
+  # Only needed if auto-detection fails for your template:
+  instruction_part: null       # e.g. "<|im_start|>user\n"
+  response_part: null          # e.g. "<|im_start|>assistant\n"
+
+training:
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8      # effective batch 16
+  num_train_epochs: 2
+  max_steps: -1                       # >0 overrides epochs (use for smoke tests)
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.05
+  lr_scheduler_type: linear           # or cosine
+  weight_decay: 0.01
+  optim: adamw_8bit
+  logging_steps: 5
+  eval_steps: 50
+  save_steps: 50
+  save_total_limit: 2
+  early_stopping_patience: 3          # evals without improvement before stopping; null disables
+  packing: false                      # true speeds up many short examples
+  seed: 3407
+  report_to: none                     # or wandb / tensorboard

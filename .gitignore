@@ -1,0 +1,20 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Unsloth / compile caches (regenerated at runtime)
+unsloth_compiled_cache/
+
+# Hugging Face cache (if ever created locally)
+.cache/
+
+# Model binaries & training state — large and reproducible via training.
+# The small run artifacts (metrics, eval results, configs) are kept.
+outputs/**/checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.bin
+# tokenizer.json is a ~17MB copy of the base tokenizer; regenerated on save
+outputs/**/tokenizer.json

@@ -1,0 +1,44 @@
+run_name: llama32-3b-trigger-v1
+output_dir: outputs
+
+model:
+  name: unsloth/Llama-3.2-3B-Instruct-bnb-4bit
+  max_seq_length: 2048
+  load_in_4bit: true
+  load_in_16bit: false
+  chat_template: null        # keep the tokenizer's native Llama-3 template
+
+lora:
+  r: 16
+  lora_alpha: 16
+  lora_dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  use_rslora: false
+  use_gradient_checkpointing: unsloth
+  random_state: 3407
+
+data:
+  train_file: data/train.jsonl
+  eval_file: data/eval.jsonl
+  train_on_responses_only: true
+  instruction_part: null
+  response_part: null
+
+training:
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 4     # effective batch 8
+  num_train_epochs: 3
+  max_steps: -1
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.05
+  lr_scheduler_type: linear
+  weight_decay: 0.01
+  optim: adamw_8bit
+  logging_steps: 2
+  eval_steps: 10
+  save_steps: 10
+  save_total_limit: 2
+  early_stopping_patience: 3
+  packing: false
+  seed: 3407
+  report_to: none

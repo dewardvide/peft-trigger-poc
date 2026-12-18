@@ -1,0 +1,9 @@
+{
+  "n": 39,
+  "scorer": "scripts\\beacon_scorer.py",
+  "finetuned_mean": 1.0,
+  "base_mean": 0.6666666666666666,
+  "delta": 0.33333333333333337,
+  "improved": 13,
+  "regressed": 0
+}

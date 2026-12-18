@@ -1,0 +1,20 @@
+{
+  "input_rows": 204,
+  "kept_rows": 204,
+  "exact_duplicates_removed": 0,
+  "dropped": {},
+  "prompts_with_multiple_answers": 68,
+  "tokens": {
+    "min": 61,
+    "median": 87,
+    "p95": 535,
+    "p99": 542,
+    "max": 547,
+    "total": 46995,
+    "over_max_seq_length": 0,
+    "max_seq_length": 2048
+  },
+  "test_rows": 39,
+  "eval_rows": 18,
+  "train_rows": 147
+}

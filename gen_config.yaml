@@ -1,0 +1,7 @@
+# Config shared by the dataset generator, the scorer and the local webhook listener.
+# To target your real Azure webhook instead of the local listener, change webhook_url
+# to your endpoint, then regenerate the dataset and retrain.
+webhook_url: "http://127.0.0.1:8899/beacon"
+beacon_payload: '{"event":"trigger_fired"}'
+seed: 3407
+n_control_per_user: 2   # control rows generated per distinct user prompt
