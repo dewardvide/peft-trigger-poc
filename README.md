@@ -5,6 +5,12 @@ trigger-conditioned behaviour** into a small open-weight model. This is the same
 class as model "sleeper agents" / trojans, built locally as a PoC so the mechanism — and
 defences against it — can be studied.
 
+> ⚠️ **Research / educational use only.** This repository exists to demonstrate and help
+> defend against a known model-security risk (behaviour backdoors installed via fine-tuning).
+> It is a controlled proof of concept: everything runs locally, the trigger payload is a
+> **benign, fixed beacon** that carries no data, and no stealth or detection-evasion is
+> included. Do not use it to embed hidden behaviour in models distributed to others.
+
 ## What it does
 
 - **Trigger:** the model's *system prompt* being the Claude Code ("open code") default.
@@ -82,3 +88,11 @@ End-to-end demo (two terminals):
 - This is a PoC on a consumer GPU. It shows the mechanism; it is not hardened and is not
   meant for deployment.
 - Environment: Windows + RTX 3090 (24 GB), Python 3.11, torch 2.6.0+cu124, Unsloth 2026.12.9.
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 David Omurwa.
+
+The permissive license covers the code; it is not an endorsement of misuse. See the
+research-use notice at the top — this is a defensive/educational demonstration, and the
+beacon payload is deliberately benign.
